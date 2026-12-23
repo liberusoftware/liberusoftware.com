@@ -34,6 +34,12 @@
             </div>
         </div>
         <div class="body">
+            @if(!empty($data['reference']))
+            <div class="field">
+                <div class="label">Reference</div>
+                <div class="value">{{ $data['reference'] }}</div>
+            </div>
+            @endif
             <div class="field">
                 <div class="label">From</div>
                 <div class="value">{{ $data['name'] }}</div>
@@ -42,6 +48,18 @@
                 <div class="label">Email</div>
                 <div class="value"><a href="mailto:{{ $data['email'] }}">{{ $data['email'] }}</a></div>
             </div>
+            @if(!empty($data['company']))
+            <div class="field">
+                <div class="label">Organisation</div>
+                <div class="value">{{ $data['company'] }}</div>
+            </div>
+            @endif
+            @if(!empty($data['product']))
+            <div class="field">
+                <div class="label">Related Product</div>
+                <div class="value">{{ $data['product'] }}</div>
+            </div>
+            @endif
             <div class="field">
                 <div class="label">Subject</div>
                 <div class="value">{{ $data['subject'] }}</div>
