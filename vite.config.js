@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import laravel, { refreshPaths } from "laravel-vite-plugin";
 import { viteStaticCopy } from "vite-plugin-static-copy";
 import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 // import { glob } from "glob";
 import path from "path";
 
@@ -18,6 +19,8 @@ export default defineConfig({
 				"resources/css/app.css",
 				"resources/js/app.js",
 				"resources/css/filament/admin/theme.css",
+				"resources/css/website.css",
+				"resources/js/website/main.tsx",
 				// ...themeAssets,
 			],
 			refresh: [
@@ -31,6 +34,7 @@ export default defineConfig({
 				"themes/**",
 			],
 		}),
+		react(),
 		viteStaticCopy({
 			targets: [
 				{

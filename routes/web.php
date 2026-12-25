@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\WebsiteController;
 use Illuminate\Session\Middleware\AuthenticateSession;
 use Illuminate\Support\Facades\Route;
 use Laravel\Jetstream\Http\Controllers\TeamInvitationController;
@@ -16,12 +17,25 @@ use Laravel\Jetstream\Http\Controllers\TeamInvitationController;
 |
 */
 
-Route::get('/', fn () => view('welcome'))->name('home');
+Route::get('/', [WebsiteController::class, 'home'])->name('home');
 
-// Static pages
-Route::get('/about', fn () => view('about'))->name('about');
-Route::get('/privacy-policy', fn () => view('privacy-policy'))->name('privacy-policy');
-Route::get('/terms', fn () => view('terms'))->name('terms');
+// Public website directory & documentation pages
+Route::get('/products', [WebsiteController::class, 'products'])->name('products.index');
+Route::get('/products/{slug}', [WebsiteController::class, 'product'])->name('products.show');
+Route::get('/documentation', [WebsiteController::class, 'documentation'])->name('documentation');
+
+// Static & legal pages (including canonical aliases)
+Route::get('/about', [WebsiteController::class, 'about'])->name('about');
+Route::get('/privacy-policy', [WebsiteController::class, 'privacy'])->name('privacy-policy');
+Route::get('/privacy', [WebsiteController::class, 'privacy']);
+Route::get('/cookies', [WebsiteController::class, 'cookies'])->name('cookies');
+Route::get('/cookie-policy', [WebsiteController::class, 'cookies']);
+Route::get('/terms', [WebsiteController::class, 'terms'])->name('terms');
+Route::get('/terms-and-conditions', [WebsiteController::class, 'terms']);
+Route::get('/terms-of-service', [WebsiteController::class, 'terms']);
+Route::get('/refund-policy', [WebsiteController::class, 'refund'])->name('refund-policy');
+Route::get('/refunds', [WebsiteController::class, 'refund']);
+Route::get('/sitemap.xml', [WebsiteController::class, 'sitemap'])->name('sitemap');
 
 // Contact form
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');

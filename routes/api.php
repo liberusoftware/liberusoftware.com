@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\SearchController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\WebsiteController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\UserSearchController;
@@ -17,6 +19,12 @@ use App\Http\Controllers\Api\GroupSearchController;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::get('/health', [WebsiteController::class, 'health'])->name('api.health');
+
+Route::post('/contact', [ContactController::class, 'submitApi'])
+    ->middleware('throttle:10,1')
+    ->name('api.contact.submit');
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
